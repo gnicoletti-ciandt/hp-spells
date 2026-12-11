@@ -15,7 +15,8 @@ public final class SpellDtoMapper {
     public static SpellDto toDto(SpellResponse upstream) {
         String name = upstream.spell() == null ? "" : upstream.spell().trim();
         String description = upstream.use() == null ? "" : upstream.use().trim();
-        return new SpellDto(name, description);
+        boolean forbidden = ForbiddenCurses.isForbidden(name);
+        return new SpellDto(name, description, forbidden, forbidden ? ForbiddenCurses.WARNING : null);
     }
 
     /** Maps, drops entries without a name, removes duplicates (case-insensitive) and sorts A-Z. */
