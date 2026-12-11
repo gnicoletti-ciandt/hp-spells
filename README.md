@@ -5,7 +5,7 @@ A spell lookup app built on the public [potterapi](https://github.com/fedeperin/
 
 | Module | Tech | Port | Purpose |
 |---|---|---|---|
-| [potter-consumer-service](./potter-consumer-service) | Java 17, Maven (plain JDK `HttpServer`) | 4100 | Wraps potterapi and exposes a simplified spell endpoint |
+| [potter-consumer-service](./potter-consumer-service) | Java 17, Spring Boot 3, Maven (controller → service → client) | 4100 | Wraps potterapi and exposes a simplified spell endpoint |
 | [potter-frontend](./potter-frontend) | Node.js (no dependencies) | 5100 | Static page that displays a spell |
 
 ## Prerequisites
