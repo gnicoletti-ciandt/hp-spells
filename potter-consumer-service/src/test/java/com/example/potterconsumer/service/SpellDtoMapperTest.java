@@ -21,6 +21,18 @@ class SpellDtoMapperTest {
     }
 
     @Test
+    void flagsUnforgivableCursesWithWarning() {
+        for (String name : new String[] {"Avada Kedavra", "Crucio", "Imperio"}) {
+            SpellDto dto = SpellDtoMapper.toDto(new SpellResponse(name, "curse", 1));
+            assertTrue(dto.forbidden());
+            assertEquals("THIS IS A FORBIDDEN CURSE. YOU CANNOT PERFORM IT", dto.warning());
+        }
+        SpellDto allowed = SpellDtoMapper.toDto(new SpellResponse("Lumos", "light", 1));
+        assertEquals(false, allowed.forbidden());
+        assertEquals(null, allowed.warning());
+    }
+
+    @Test
     void trimsWhitespaceFromBothFields() {
         SpellDto dto = SpellDtoMapper.toDto(new SpellResponse("  Lumos\n", "\nMakes wand emit light ", 7));
 

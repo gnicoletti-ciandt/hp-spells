@@ -51,3 +51,14 @@ test("resolveErrorMessage falls back to a generic message when the body has no e
 test("resolveErrorMessage falls back to a generic message when the body is undefined", () => {
   assert.equal(SpellLogic.resolveErrorMessage(undefined, 500), "Request failed with status 500");
 });
+
+test("buildPerformSpellUrl points at the perform endpoint", () => {
+  assert.equal(SpellLogic.buildPerformSpellUrl("http://localhost:4100"), "http://localhost:4100/api/spell/perform");
+});
+
+test("buildPerformSpellPayload keeps only name and description", () => {
+  assert.deepEqual(
+    SpellLogic.buildPerformSpellPayload({ name: "Lumos", description: "Light", extra: 1 }),
+    { name: "Lumos", description: "Light" }
+  );
+});

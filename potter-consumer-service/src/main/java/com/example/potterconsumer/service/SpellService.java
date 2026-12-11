@@ -1,6 +1,9 @@
 package com.example.potterconsumer.service;
 
 import com.example.potterconsumer.client.PotterApiClient;
+import com.example.potterconsumer.client.SpellPerformerClient;
+import com.example.potterconsumer.dto.PerformSpellRequestDto;
+import com.example.potterconsumer.dto.PerformSpellResultDto;
 import com.example.potterconsumer.dto.SpellDto;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +14,22 @@ public class SpellService {
 
     private final PotterApiClient potterApiClient;
 
-    public SpellService(PotterApiClient potterApiClient) {
+    private final SpellPerformerClient spellPerformerClient;
+
+    public SpellService(PotterApiClient potterApiClient, SpellPerformerClient spellPerformerClient) {
         this.potterApiClient = potterApiClient;
+        this.spellPerformerClient = spellPerformerClient;
+    }
+
+    public PerformSpellResultDto performSpell(PerformSpellRequestDto request) {
+        if (request == null || request.name() == null || request.name().isBlank()) {
+            throw new InvalidSpellRequestException("missing required field 'name'");
+        }
+        if (ForbiddenCurses.isForbidden(request.name())) {
+            throw new ForbiddenSpellException(ForbiddenCurses.WARNING);
+        }
+        String description = request.description() == null ? "" : request.description().trim();
+        return spellPerformerClient.perform(new PerformSpellRequestDto(request.name().trim(), description));
     }
 
     public SpellDto getSpell(String name) {
