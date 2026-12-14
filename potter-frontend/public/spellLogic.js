@@ -18,6 +18,14 @@
     return `${apiBase}/api/spells`;
   }
 
+  function buildPerformSpellUrl(apiBase) {
+    return `${apiBase}/api/spell/perform`;
+  }
+
+  function buildPerformSpellPayload(spell) {
+    return { name: spell.name, description: spell.description };
+  }
+
   function formatSpellName(name) {
     return `\u2728 ${name}`;
   }
@@ -37,6 +45,8 @@
     resolveApiBase,
     buildSpellRequestUrl,
     buildSpellListUrl,
+    buildPerformSpellUrl,
+    buildPerformSpellPayload,
     formatSpellName,
     isSameSpell,
     resolveErrorMessage,
