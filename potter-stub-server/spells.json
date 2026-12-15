@@ -1,0 +1,16 @@
+[
+  {"spell": "Accio", "use": "Summoning Charm", "index": 1},
+  {"spell": "Alohomora", "use": "Unlocking Charm", "index": 2},
+  {"spell": "Avada Kedavra", "use": "Killing Curse", "index": 3},
+  {"spell": "Crucio", "use": "Torture Curse", "index": 4},
+  {"spell": "Expelliarmus", "use": "Disarming Charm", "index": 5},
+  {"spell": "Imperio", "use": "Imperius Curse", "index": 6},
+  {"spell": "Lumos", "use": "Wand-lighting Charm", "index": 7},
+  {"spell": "Lumos Maxima", "use": "Wand-lighting Charm", "index": 8},
+  {"spell": "Nox", "use": "Wand-extinguishing Charm", "index": 9},
+  {"spell": "Protego", "use": "Shield Charm", "index": 10},
+  {"spell": "Reparo", "use": "Mending Charm", "index": 11},
+  {"spell": "Riddikulus", "use": "Boggart-banishing Spell", "index": 12},
+  {"spell": "Stupefy", "use": "Stunning Spell", "index": 13},
+  {"spell": "Wingardium Leviosa", "use": "Levitation Charm", "index": 14}
+]

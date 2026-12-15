@@ -11,7 +11,7 @@ import org.springframework.web.client.RestClientException;
 import java.time.Duration;
 import java.util.List;
 
-/** Client for the third-party https://potterapi-fedeperin.vercel.app API (spells endpoint). */
+/** Client for the Potter spell API. Defaults to the local stub server. */
 @Component
 public class PotterApiClient {
 

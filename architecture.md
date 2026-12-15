@@ -35,7 +35,7 @@ flowchart LR
         Client -.PotterApiException.-> EH
     end
 
-    Ext[("potterapi<br/>potterapi-fedeperin.vercel.app")]
+    Ext[("Potter API<br/>local stub :4200 or upstream")]
 
     User -->|"GET / (HTML, JS, CSS)"| Server
     Server --> Page

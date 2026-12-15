@@ -30,7 +30,35 @@ Environment variables:
 | Variable | Default | Description |
 |---|---|---|
 | `PORT` | `4100` | Port the service listens on |
-| `POTTER_API_BASE_URL` | `https://potterapi-fedeperin.vercel.app` | Upstream API base URL |
+| `POTTER_API_BASE_URL` | `http://localhost:4200` | Upstream API base URL |
+
+### Local Potter API stub
+
+The backend uses the local stub by default. Start it in a separate terminal:
+
+```bash
+cd potter-stub-server
+npm start
+```
+
+The stub listens on `http://localhost:4200` and implements the Potter API routes used by the backend:
+
+- `GET /en/spells`
+- `GET /en/spells?search=<name>`
+
+The port can be changed with `PORT`, for example:
+
+```bash
+cd potter-stub-server
+PORT=4300 npm start
+POTTER_API_BASE_URL=http://localhost:4300 java -jar target/potter-consumer-service.jar
+```
+
+To keep using a real third-party Potter API instead of the stub, set the environment variable explicitly:
+
+```bash
+POTTER_API_BASE_URL=https://potterapi-fedeperin.vercel.app java -jar target/potter-consumer-service.jar
+```
 
 ### Frontend
 
